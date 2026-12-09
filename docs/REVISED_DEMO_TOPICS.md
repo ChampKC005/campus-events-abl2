@@ -13,10 +13,14 @@ Keep MySQL and the Flask app running. Open [DBMS Demonstration](http://127.0.0.1
 
 ## Present it with four people
 
-1. Introduce the project and run the simple query.
-2. Run the nested and correlated queries. Point out the outer alias `s` inside the correlated query.
-3. Show a rejected trigger example and the Hackathon stored procedure summary.
-4. Run the MongoDB script and show the embedded venue and the seat totals. Ma'am can choose the operations while each presenter explains what appears.
+Use the [class PowerPoint](Campus_Events_ABL2.pptx) for the click-by-click prompts and speaker notes.
+
+1. **Slides 1–7.** Introduce the project and schema, then click **Simple query** and **Execute query**.
+2. **Slide 8.** Click **Execute query** under both **Nested query** and **Correlated query**. Point out the outer alias `s` inside the correlated query.
+3. **Slides 9–10.** Open **Triggers and procedures** and show a capacity or attendance rejection. Then click **RegisterStudent · eligible registration** and **GenerateEventReport · Hackathon**.
+4. **Slide 11.** Click **MongoDB**, then **Execute MongoDB demo**. Show the embedded venue and the seat totals. If ma’am controls the mouse, explain the output after her click.
+
+Keep slide 12 in reserve for questions about Query 6 in SQL Query Explorer.
 
 ## Terminal alternatives
 
