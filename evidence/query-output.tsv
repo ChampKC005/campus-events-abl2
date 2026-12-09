@@ -1,0 +1,107 @@
+event_name	event_date	usn	student_name
+Hackathon	2026-12-01	DEMO26001	Ananya Rao
+Hackathon	2026-12-01	DEMO26002	Aarav Hegde
+Hackathon	2026-12-01	DEMO26003	Diya Shetty
+Hackathon	2026-12-01	DEMO26004	Rohan Kumar
+Hackathon	2026-12-01	DEMO26005	Meera Bhat
+Hackathon	2026-12-01	DEMO26006	Karthik Gowda
+Hackathon	2026-12-01	DEMO26007	Isha Naik
+Hackathon	2026-12-01	DEMO26008	Arjun Rao
+Coding Competition	2026-12-02	DEMO26001	Ananya Rao
+Coding Competition	2026-12-02	DEMO26002	Aarav Hegde
+Coding Competition	2026-12-02	DEMO26003	Diya Shetty
+Coding Competition	2026-12-02	DEMO26004	Rohan Kumar
+Coding Competition	2026-12-02	DEMO26005	Meera Bhat
+Coding Competition	2026-12-02	DEMO26006	Karthik Gowda
+Coding Competition	2026-12-02	DEMO26007	Isha Naik
+Technical Quiz	2026-12-03	DEMO26001	Ananya Rao
+Technical Quiz	2026-12-03	DEMO26002	Aarav Hegde
+Technical Quiz	2026-12-03	DEMO26003	Diya Shetty
+Technical Quiz	2026-12-03	DEMO26004	Rohan Kumar
+Technical Quiz	2026-12-03	DEMO26005	Meera Bhat
+Technical Quiz	2026-12-03	DEMO26006	Karthik Gowda
+Technical Quiz	2026-12-03	DEMO26007	Isha Naik
+Technical Quiz	2026-12-03	DEMO26008	Arjun Rao
+Robotics Workshop	2026-12-04	DEMO26008	Arjun Rao
+Robotics Workshop	2026-12-04	DEMO26009	Sneha Patil
+Robotics Workshop	2026-12-04	DEMO26010	Nikhil Jain
+Robotics Workshop	2026-12-04	DEMO26011	Pooja Kulkarni
+Robotics Workshop	2026-12-04	DEMO26012	Varun Desai
+Robotics Workshop	2026-12-04	DEMO26013	Sanjana Pai
+Paper Presentation	2026-12-05	DEMO26011	Pooja Kulkarni
+Paper Presentation	2026-12-05	DEMO26012	Varun Desai
+Paper Presentation	2026-12-05	DEMO26013	Sanjana Pai
+Paper Presentation	2026-12-05	DEMO26014	Aditya Reddy
+Paper Presentation	2026-12-05	DEMO26015	Anjali Murthy
+Cultural Fest	2027-01-06	DEMO26014	Aditya Reddy
+Cultural Fest	2027-01-06	DEMO26015	Anjali Murthy
+Cultural Fest	2027-01-06	DEMO26016	Pranav Shah
+Cultural Fest	2027-01-06	DEMO26017	Kavya Rao
+Cultural Fest	2027-01-06	DEMO26018	Vivek Rao
+Project Exhibition	2027-01-07	DEMO26017	Kavya Rao
+Project Exhibition	2027-01-07	DEMO26018	Vivek Rao
+Project Exhibition	2027-01-07	DEMO26019	Nandini Bhat
+Project Exhibition	2027-01-07	DEMO26020	Rahul Patil
+Design Challenge	2027-01-08	DEMO26020	Rahul Patil
+Design Challenge	2027-01-08	DEMO26021	Aditi Joshi
+usn	student_name	events
+DEMO26001	Ananya Rao	3
+DEMO26002	Aarav Hegde	3
+DEMO26003	Diya Shetty	3
+DEMO26004	Rohan Kumar	3
+DEMO26005	Meera Bhat	3
+DEMO26006	Karthik Gowda	3
+DEMO26007	Isha Naik	3
+DEMO26008	Arjun Rao	3
+department_name	events
+Computer Science	3
+Electronics	2
+Information Science	2
+Mechanical	2
+Civil	0
+event_name	registrations
+Hackathon	8
+Technical Quiz	8
+usn	student_name
+DEMO26022	Vinay Shetty
+DEMO26023	Swati Rao
+DEMO26024	Manoj Kumar
+event_name	capacity	registrations	remaining_seats
+Bridge Model Workshop	21	0	21
+Design Challenge	20	2	18
+Project Exhibition	19	4	15
+Cultural Fest	18	5	13
+Paper Presentation	17	5	12
+Robotics Workshop	16	6	10
+Coding Competition	14	7	7
+Technical Quiz	15	8	7
+Hackathon	8	8	0
+usn	student_name	certificate_number	issue_date
+DEMO26001	Ananya Rao	SIT-ABL-001	2026-12-08
+DEMO26002	Aarav Hegde	SIT-ABL-002	2026-12-08
+DEMO26003	Diya Shetty	SIT-ABL-003	2026-12-08
+DEMO26004	Rohan Kumar	SIT-ABL-004	2026-12-08
+DEMO26005	Meera Bhat	SIT-ABL-005	2026-12-08
+DEMO26006	Karthik Gowda	SIT-ABL-006	2026-12-08
+DEMO26007	Isha Naik	SIT-ABL-007	2026-12-08
+DEMO26008	Arjun Rao	SIT-ABL-008	2026-12-08
+DEMO26001	Ananya Rao	SIT-ABL-009	2026-12-08
+DEMO26002	Aarav Hegde	SIT-ABL-010	2026-12-08
+DEMO26003	Diya Shetty	SIT-ABL-011	2026-12-08
+DEMO26004	Rohan Kumar	SIT-ABL-012	2026-12-08
+event_name	registrations
+Hackathon	8
+Technical Quiz	8
+Coding Competition	7
+Robotics Workshop	6
+department_name	students	registrations
+Computer Science	5	10
+Civil	4	8
+Electronics	4	10
+Information Science	4	10
+Mechanical	4	7
+usn	student_name	event_id	registration_id
+DEMO26001	Ananya Rao	3	16
+DEMO26005	Meera Bhat	2	13
+DEMO26006	Karthik Gowda	2	14
+DEMO26007	Isha Naik	2	15

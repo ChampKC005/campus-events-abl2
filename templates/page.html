@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import table as grid, token, select with context %}
+{% set live = name in ('dashboard','students','events','registrations','certificates','database') %}
+{% block header %}
+{% if live %}<div class="refresh"><span id="sync-status" role="status">Live MySQL</span><button class="secondary" type="button" data-refresh>Refresh</button></div>{% endif %}
+{% endblock %}
+{% block content %}
+{% if name in ('students','events') %}
+<section class="panel">
+<h2>{{ 'Edit' if editing else 'Add' }} {{ 'student' if name == 'students' else 'event' }}</h2>
+<form method="post" class="fields">
+  {{ token() }}
+  {% if editing %}<input type="hidden" name="id" value="{{ editing[row_key] }}">{% endif %}
+  {% for key, label, kind in fields %}
+    {% if kind == 'select' %}{{ select(key,label,choices[key],editing.get(key)) }}
+    {% else %}<label>{{ label }}<input type="{{ kind }}" name="{{ key }}" value="{{ editing.get(key,'') }}" {% if kind == 'number' %}min="1" {% if key == 'semester' %}max="8"{% endif %}{% endif %} required></label>{% endif %}
+  {% endfor %}
+  <div class="form-actions"><button name="action" value="save">{{ 'Save changes' if editing else 'Add ' ~ ('student' if name == 'students' else 'event') }}</button>
+  {% if editing %}<a href="{{ url_for('page',name=name) }}">Cancel</a>{% endif %}</div>
+</form>
+</section>
+{% elif name == 'registrations' %}
+<section class="panel"><h2>Register a student</h2><form method="post" class="fields">
+  {{ token() }}{{ select('student_id','Student',students) }}{{ select('event_id','Event',events) }}
+  <div class="form-actions"><button name="action" value="register">Register student</button></div>
+</form></section>
+{% elif name == 'certificates' %}
+<section class="panel"><h2>Issue a certificate</h2><form method="post" class="fields">
+  {{ token() }}{{ select('registration_id','Registration',registrations) }}
+  <label>Certificate number<input required maxlength="36" name="certificate_number"></label>
+  <div class="form-actions"><button name="action" value="issue">Issue certificate</button></div>
+</form></section>
+{% elif name == 'database' %}
+<nav class="tabs" aria-label="Database tables">
+{% for item in tables %}<a href="{{ url_for('page',name=name,table=item) }}" {% if item == table %}aria-current="page"{% endif %}>{{ item }}</a>{% endfor %}
+</nav>
+{% elif name == 'queries' %}
+{% if selected %}
+<section class="panel" id="result">
+  <h2>{{ selected[0] }}. {{ selected[1] }}</h2>
+  <pre>{{ selected[2] }}</pre>
+  <a class="button" href="{{ url_for('page', name=name, q=selected[0], _anchor='result') }}">Execute query {{ selected[0] }}</a>
+  <h3>Query {{ selected[0] }} results</h3>{{ grid(data) }}
+</section>
+{% endif %}
+{% for number, question, sql in queries if not selected or number != selected[0] %}
+<section class="panel"><h2>{{ number }}. {{ question }}</h2><pre>{{ sql }}</pre>
+<a class="button" href="{{ url_for('page', name=name, q=number, _anchor='result') }}">Execute query {{ number }}</a></section>
+{% endfor %}
+{% elif name == 'design' %}
+{% for file, caption in [('er','Chen ER diagram'),('schema','Relational schema diagram')] %}
+<section class="panel"><h2>{{ caption }}</h2><a href="{{ url_for('static', filename='diagrams/' ~ file ~ '.svg') }}"><img class="diagram" src="{{ url_for('static', filename='diagrams/' ~ file ~ '.svg') }}" alt="{{ caption }}"></a></section>
+{% endfor %}
+<section class="panel"><h2>Normalization</h2>{% for paragraph in normalization %}<p>{{ paragraph }}</p>{% endfor %}</section>
+{% elif name == 'demo' %}
+<section class="panel"><h2>Run a demonstration</h2><p>Examples use the supplied seed records. Changes are rolled back after MySQL returns the result.</p>
+<nav class="tabs" aria-label="Demonstration examples">
+{% for id, example in demos.items() %}<a href="{{ url_for('page',name=name,example=id) }}">{{ example[0] }}</a>{% endfor %}
+</nav></section>
+{% if selected %}<section class="panel"><h2>{{ selected[0] }}</h2><pre>{{ selected[1] }};</pre><p role="status">{{ result }}</p>{% if data %}{{ grid(data) }}{% endif %}</section>{% endif %}
+{% endif %}
+{% if live %}<div id="live">{% include 'live.html' %}</div>{% endif %}
+{% endblock %}

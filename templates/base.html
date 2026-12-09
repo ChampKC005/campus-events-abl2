@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pages[name] }} · Campus Events</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+<aside>
+  <a class="brand" href="{{ url_for('home') }}"><span>CE</span> Campus Events</a>
+  <p class="institute">Siddaganga Institute of Technology</p>
+  <nav aria-label="Main navigation">
+  {% for key, label in pages.items() %}
+    <a href="{{ url_for('page', name=key) }}" {% if key == name %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+  </nav>
+</aside>
+<main>
+  <header><h1>{{ pages[name] }}</h1>{% block header %}{% endblock %}</header>
+  {% for category, content in get_flashed_messages(with_categories=true) %}
+    <p role="status" class="notice {{ category }}">{{ content }}</p>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.DS_Store
+.abl-ppt-build/
+.env.*
+!.env.example
+/ABL2_REPORT.docx
+/ABL2_REPORT.pdf
+/Campus_Events_ABL2.pptx
+/Campus_Events_ABL2_Submission.zip

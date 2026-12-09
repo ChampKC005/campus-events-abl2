@@ -1,0 +1,7 @@
+PASS Seven tables and exact seed counts
+PASS Ten MySQL queries, result row counts [45, 8, 5, 2, 3, 9, 12, 4, 5, 4]
+PASS PK/FK/UNIQUE/CHECK constraints, both 1:1 relations and registration cardinalities
+PASS Both triggers accept eligible writes and reject invalid writes
+PASS Both procedures, aggregate totals and duplicate rejection
+PASS Two concurrent stale-snapshot inserts for one seat: one committed, one rejected
+PASS Nine Flask pages, query/demo controls, CRUD and synchronization in both directions

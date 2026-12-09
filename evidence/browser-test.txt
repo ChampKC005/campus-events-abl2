@@ -1,0 +1,1 @@
+PASS Chrome displayed a committed terminal insert through automatic polling without a manual refresh

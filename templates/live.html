@@ -1,0 +1,13 @@
+{% from 'macros.html' import table as grid with context %}
+{% if name == 'dashboard' %}
+<div class="stats">
+  {% for label, count in stats %}<article><p>{{ label }}</p><strong>{{ count }}</strong></article>{% endfor %}
+</div>
+<section class="panel"><h2>Upcoming events</h2>{{ grid(data) }}</section>
+<section class="panel"><h2>Event registration counts</h2>{{ grid(all_events) }}</section>
+{% elif name == 'database' %}
+<section class="panel"><h2>{{ table }} records</h2>{{ grid(data) }}</section><section class="panel"><h2>Columns</h2>{{ grid(columns) }}</section><section class="panel"><h2>Keys</h2>{{ grid(keys) }}</section>
+{% else %}
+<section class="panel"><h2>{{ {'students':'Student directory','events':'Event schedule','registrations':'Registration and attendance','certificates':'Issued certificates'}[name] }}</h2>
+{{ grid(data, name if name != 'certificates' else '', row_key) }}</section>
+{% endif %}

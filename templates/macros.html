@@ -1,0 +1,56 @@
+{% macro token() %}
+<input type="hidden" name="token" value="{{ session.token }}">
+{% endmacro %}
+
+{% macro select(key, label, choices, value='') %}
+<label>{{ label }}
+  <select name="{{ key }}" required>
+    <option value="">Select {{ label|lower }}</option>
+    {% for id, text in choices %}<option value="{{ id }}" {% if id == value %}selected{% endif %}>{{ text }}</option>{% endfor %}
+  </select>
+</label>
+{% endmacro %}
+
+{% macro table(dataset, actions='', row_key='') %}
+{% set columns, rows = dataset %}
+<div class="table-wrap">
+<table>
+  <thead><tr>
+    {% for col in columns %}<th scope="col">{{ col|replace('_', ' ')|capitalize }}</th>{% endfor %}
+    {% if actions %}<th scope="col">Actions</th>{% endif %}
+  </tr></thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      {% for col in columns %}
+        <td>{% if col == 'attendance_status' %}<span class="status {{ row[col]|lower }}">{{ row[col] }}</span>{% else %}{{ row[col] if row[col] is not none else '—' }}{% endif %}</td>
+      {% endfor %}
+      {% if actions in ('students', 'events') %}
+        <td class="actions">
+          <a href="{{ url_for('page',name=actions,edit=row[row_key]) }}">Edit</a>
+          {% if actions == 'students' %}
+          <form method="post" data-confirm="Delete this student?">
+            {{ token() }}<input type="hidden" name="id" value="{{ row[row_key] }}">
+            <button class="text danger" name="action" value="delete">Delete</button>
+          </form>
+          {% endif %}
+        </td>
+      {% elif actions == 'registrations' %}
+        <td>
+          <form method="post" class="inline">
+            {{ token() }}<input type="hidden" name="registration_id" value="{{ row.registration_id }}">
+            <select name="attendance_status" aria-label="Attendance for registration {{ row.registration_id }}">
+              {% for status in ('Pending','Present','Absent') %}<option {% if status == row.attendance_status %}selected{% endif %}>{{ status }}</option>{% endfor %}
+            </select>
+            <button class="secondary" name="action" value="attendance">Save</button>
+          </form>
+        </td>
+      {% endif %}
+    </tr>
+    {% else %}
+    <tr><td colspan="{{ columns|length + (1 if actions else 0) }}" class="empty">No records found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
