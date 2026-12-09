@@ -35,17 +35,17 @@
 {% for item in tables %}<a href="{{ url_for('page',name=name,table=item) }}" {% if item == table %}aria-current="page"{% endif %}>{{ item }}</a>{% endfor %}
 </nav>
 {% elif name == 'queries' %}
-{% if selected %}
-<section class="panel" id="result">
-  <h2>{{ selected[0] }}. {{ selected[1] }}</h2>
-  <pre>{{ selected[2] }}</pre>
-  <a class="button" href="{{ url_for('page', name=name, q=selected[0], _anchor='result') }}">Execute query {{ selected[0] }}</a>
-  <h3>Query {{ selected[0] }} results</h3>{{ grid(data) }}
+{% for number, question, sql in queries %}
+<section class="panel" id="query-{{ number }}">
+  <h2>{{ number }}. {{ question }}</h2>
+  <pre>{{ sql }}</pre>
+  <form method="get" action="{{ url_for('page', name=name, _anchor='query-' ~ number) }}">
+    <button name="q" value="{{ number }}">Execute query {{ number }}</button>
+  </form>
+  {% if number == selected_query %}
+  <h3>Query {{ number }} results</h3>{{ grid(data) }}
+  {% endif %}
 </section>
-{% endif %}
-{% for number, question, sql in queries if not selected or number != selected[0] %}
-<section class="panel"><h2>{{ number }}. {{ question }}</h2><pre>{{ sql }}</pre>
-<a class="button" href="{{ url_for('page', name=name, q=number, _anchor='result') }}">Execute query {{ number }}</a></section>
 {% endfor %}
 {% elif name == 'design' %}
 {% for file, caption in [('er','Chen ER diagram'),('schema','Relational schema diagram')] %}
@@ -53,18 +53,47 @@
 {% endfor %}
 <section class="panel"><h2>Normalization</h2>{% for paragraph in normalization %}<p>{{ paragraph }}</p>{% endfor %}</section>
 {% elif name == 'demo' %}
-<section class="panel"><h2>SQL queries</h2>
-<nav class="tabs" aria-label="SQL query types">
-{% for id, example in query_examples.items() %}<a href="{{ url_for('page',name=name,example=id,_anchor='demo-result') }}">{{ id|capitalize }} query</a>{% endfor %}
+<nav class="tabs" aria-label="Demonstration topics">
+  {% for id, label in [('simple','Simple query'),('nested','Nested query'),('correlated','Correlated query'),('sql-objects','Triggers and procedures'),('mongodb','MongoDB')] %}
+  <a href="#{{ id }}">{{ label }}</a>
+  {% endfor %}
 </nav>
+{% for id, example in query_examples.items() %}
+<section class="panel" id="{{ id }}">
+  <h2>{{ id|capitalize }} query</h2>
+  <p>{{ example[0].split(': ', 1)[-1] }}</p>
+  <pre>{{ example[1] }};</pre>
+  <form method="get" action="{{ url_for('page', name=name, _anchor=id) }}">
+    <button name="example" value="{{ id }}">Execute query</button>
+  </form>
+  {% if selected_example == id %}
+  <h3>Query results</h3><p role="status">{{ result }}</p>{{ grid(data) }}
+  {% endif %}
 </section>
-{% if selected %}<section class="panel" id="demo-result"><h2>{{ selected[0] }}</h2><pre>{{ selected[1] }};</pre><p role="status">{{ result }}</p>{% if data %}{{ grid(data) }}{% endif %}</section>{% endif %}
-<section class="panel"><h2>Triggers and stored procedures</h2><p>Examples use the supplied seed records. MySQL demo writes are rolled back.</p>
+{% endfor %}
+<section class="panel" id="sql-objects"><h2>Triggers and stored procedures</h2><p>MySQL demo writes are rolled back after each example.</p>
 <nav class="tabs" aria-label="Trigger and procedure examples">
 {% for id, example in demos.items() %}<a href="{{ url_for('page',name=name,example=id,_anchor='demo-result') }}">{{ example[0] }}</a>{% endfor %}
-</nav></section>
-<section class="panel"><h2>MongoDB shell demonstration</h2><p>Run this command from the project folder with a local MongoDB server running. The example uses two event documents with embedded venue details.</p>
-<pre>mongosh "mongodb://127.0.0.1:27017" --file mongodb/demo.js</pre></section>
+</nav>
+{% if selected_example in demos %}
+  <div id="demo-result"><h3>{{ selected[0] }}</h3><pre>{{ selected[1] }};</pre><p role="status">{{ result }}</p>{% if data %}{{ grid(data) }}{% endif %}</div>
+{% endif %}
+</section>
+<section class="panel" id="mongodb">
+  <h2>MongoDB demonstration</h2>
+  <p>Store two event documents, find the workshop with its embedded venue, and calculate the remaining seats.</p>
+  <form method="post" action="{{ url_for('page', name=name, _anchor='mongodb') }}">
+    {{ token() }}<button name="action" value="mongodb">Execute MongoDB demo</button>
+  </form>
+  {% if mongo_status %}
+    <h3>MongoDB output</h3><p role="status">{{ mongo_status }}</p>
+    {% if mongo_output %}<pre>{{ mongo_output }}</pre>{% endif %}
+  {% endif %}
+  <details>
+    <summary>Terminal command</summary>
+    <pre>mongosh "mongodb://127.0.0.1:27017" --file mongodb/demo.js</pre>
+  </details>
+</section>
 {% endif %}
 {% if live %}<div id="live">{% include 'live.html' %}</div>{% endif %}
 {% endblock %}

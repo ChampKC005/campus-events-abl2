@@ -1,6 +1,6 @@
 # Six DBMS demo topics
 
-Keep MySQL and the Flask app running. Open [DBMS Demonstration](http://127.0.0.1:5000/demo). The first five topics run against `college_event_db`. The MongoDB example runs separately in `campus_events_abl_demo` with its own sample documents.
+Keep MySQL and the Flask app running. Open [DBMS Demonstration](http://127.0.0.1:5000/demo). The first five topics run against `college_event_db`. Click **Execute MongoDB demo** on the same page to run the document example in `campus_events_abl_demo`. Start the local MongoDB server first.
 
 | Topic | What to run | What to say |
 |---|---|---|
@@ -9,7 +9,7 @@ Keep MySQL and the Flask app running. Open [DBMS Demonstration](http://127.0.0.1
 | Correlated query | Click **Correlated query** | The inner query refers to the outer student's ID through `r.student_id = s.student_id`. NOT EXISTS returns students who have no matching registration. |
 | Triggers | Click **Capacity trigger · full Hackathon** or either certificate trigger example | MySQL runs the trigger automatically on INSERT. The triggers enforce capacity and attendance eligibility. |
 | Stored procedures | Click **RegisterStudent · eligible registration** and **GenerateEventReport · Hackathon** | A stored procedure runs when called explicitly. Show the new registration or the event summary returned by CALL. |
-| MongoDB | Run `mongodb/demo.js` in mongosh | Each event is a document with an embedded venue object. A read finds the workshop and an aggregation subtracts registrations from capacity. |
+| MongoDB | Click **Execute MongoDB demo** | Each event is a document with an embedded venue object. A read finds the workshop and an aggregation subtracts registrations from capacity. |
 
 ## Present it with four people
 

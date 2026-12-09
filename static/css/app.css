@@ -45,3 +45,4 @@ tbody tr:hover{background:#f6faf8}
 pre{background:#f1f6f3;border:1px solid var(--line);padding:12px;overflow:auto;font-size:13px;border-radius:6px}
 .diagram{display:block;width:min(100%,920px);height:auto;margin:auto}
 @media(max-width:760px){body{display:block}aside{height:auto;position:static;padding:13px}aside nav{display:flex;flex-wrap:wrap}.institute{margin:5px 0 8px}aside nav a{padding:4px 7px;font-size:13px}main{padding:15px}.stats{grid-template-columns:repeat(2,1fr)}}
+#mongodb details{margin-top:12px}

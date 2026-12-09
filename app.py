@@ -1,6 +1,8 @@
 import os
 import re
 import secrets
+import shutil
+import subprocess
 from pathlib import Path
 
 from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
@@ -127,6 +129,27 @@ def update_attendance(form):
             (form["attendance_status"], *reg))
 
 
+def run_mongodb_demo():
+    local_shell = ROOT / ".venv/bin/mongosh"
+    shell = str(local_shell) if local_shell.is_file() else shutil.which("mongosh")
+    if shell is None:
+        return "MongoDB Shell is missing. Install mongosh and start the local MongoDB server.", ""
+    try:
+        run = subprocess.run(
+            [shell, "--norc", "--quiet", "mongodb://127.0.0.1:27017/?serverSelectionTimeoutMS=3000",
+             "--file", str(ROOT / "mongodb/demo.js")],
+            cwd=ROOT, capture_output=True, text=True, timeout=12, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return "MongoDB did not respond. Check that the local server is running on port 27017.", ""
+    except OSError:
+        return "The application could not start MongoDB Shell.", ""
+    output = "\n".join(part.strip() for part in (run.stdout, run.stderr) if part.strip())
+    if run.returncode:
+        return "The MongoDB demo failed. Check the shell output below.", output
+    return "MongoDB executed the demonstration successfully.", output
+
+
 def message(error):
     if isinstance(error, ValueError):
         return str(error)
@@ -155,6 +178,11 @@ def page(name):
             abort(400)
         form = request.form
         action = form.get("action")
+        if (name, action) == ("demo", "mongodb"):
+            status, output = run_mongodb_demo()
+            return render_template("page.html", name=name, pages=PAGES,
+                                   demos=DEMO, query_examples=QUERY_EXAMPLES,
+                                   mongo_status=status, mongo_output=output)
         try:
             if (name, action) == ("students", "delete"):
                 execute("DELETE FROM Student WHERE student_id=%s", (form["id"],))
@@ -248,14 +276,16 @@ def populate(name, ctx, partial):
         ctx["queries"] = QUERIES
         index = request.args.get("q", type=int)
         if index and 1 <= index <= len(QUERIES):
-            ctx["selected"] = QUERIES[index-1]
-            ctx["data"] = execute(ctx["selected"][2])
+            selected = QUERIES[index - 1]
+            ctx["selected_query"] = selected[0]
+            ctx["data"] = execute(selected[2])
     elif name == "design":
         ctx["normalization"] = (ROOT / "docs/NORMALIZATION.md").read_text().split("\n\n")[1:]
     elif name == "demo":
         ctx["demos"] = DEMO
         ctx["query_examples"] = QUERY_EXAMPLES
         demo = request.args.get("example")
+        ctx["selected_example"] = demo
         if demo in QUERY_EXAMPLES:
             ctx["selected"] = QUERY_EXAMPLES[demo]
             ctx["data"] = execute(ctx["selected"][1])
