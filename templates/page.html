@@ -53,11 +53,18 @@
 {% endfor %}
 <section class="panel"><h2>Normalization</h2>{% for paragraph in normalization %}<p>{{ paragraph }}</p>{% endfor %}</section>
 {% elif name == 'demo' %}
-<section class="panel"><h2>Run a demonstration</h2><p>Examples use the supplied seed records. Changes are rolled back after MySQL returns the result.</p>
-<nav class="tabs" aria-label="Demonstration examples">
-{% for id, example in demos.items() %}<a href="{{ url_for('page',name=name,example=id) }}">{{ example[0] }}</a>{% endfor %}
+<section class="panel"><h2>SQL queries</h2>
+<nav class="tabs" aria-label="SQL query types">
+{% for id, example in query_examples.items() %}<a href="{{ url_for('page',name=name,example=id,_anchor='demo-result') }}">{{ id|capitalize }} query</a>{% endfor %}
+</nav>
+</section>
+{% if selected %}<section class="panel" id="demo-result"><h2>{{ selected[0] }}</h2><pre>{{ selected[1] }};</pre><p role="status">{{ result }}</p>{% if data %}{{ grid(data) }}{% endif %}</section>{% endif %}
+<section class="panel"><h2>Triggers and stored procedures</h2><p>Examples use the supplied seed records. MySQL demo writes are rolled back.</p>
+<nav class="tabs" aria-label="Trigger and procedure examples">
+{% for id, example in demos.items() %}<a href="{{ url_for('page',name=name,example=id,_anchor='demo-result') }}">{{ example[0] }}</a>{% endfor %}
 </nav></section>
-{% if selected %}<section class="panel"><h2>{{ selected[0] }}</h2><pre>{{ selected[1] }};</pre><p role="status">{{ result }}</p>{% if data %}{{ grid(data) }}{% endif %}</section>{% endif %}
+<section class="panel"><h2>MongoDB shell demonstration</h2><p>Run this command from the project folder with a local MongoDB server running. The example uses two event documents with embedded venue details.</p>
+<pre>mongosh "mongodb://127.0.0.1:27017" --file mongodb/demo.js</pre></section>
 {% endif %}
 {% if live %}<div id="live">{% include 'live.html' %}</div>{% endif %}
 {% endblock %}

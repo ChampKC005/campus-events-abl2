@@ -53,6 +53,8 @@ The dashboard initially shows 24 students, 9 events, 45 registrations and 12 cer
 
 ## Verify and demonstrate
 
+The [six-topic demo guide](docs/REVISED_DEMO_TOPICS.md) covers simple, nested and correlated queries, triggers, stored procedures and an optional MongoDB shell exercise. MongoDB is only needed for that exercise.
+
 Run `tests/verify.py` with your virtual environment's Python while the database still has its original sample data. The integration test removes its temporary rows and may advance auto-increment counters. For SQL demos in the MySQL terminal, run `SOURCE database/06_verification.sql;` from the repository root using a client session started with `--force`. The demo rolls back its writes and deliberately raises three errors.
 
 - [Project report](docs/ABL2_REPORT.pdf) and [SQL reference](docs/SQL_REFERENCE.pdf)

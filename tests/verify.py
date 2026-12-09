@@ -110,6 +110,16 @@ def verify_website(db):
             assert client.get(f"/{route}").status_code == 200, route
         for number in range(1, 11):
             assert f"Query {number} results".encode() in client.get(f"/queries?q={number}").data
+        query_examples = {
+            "simple": b"Design Challenge",
+            "nested": b"Paper Presentation",
+            "correlated": b"DEMO26022",
+        }
+        for category, expected in query_examples.items():
+            result = client.get(f"/demo?example={category}")
+            assert result.status_code == 200 and expected in result.data, category
+            assert b"MySQL executed the query successfully." in result.data, category
+        assert b"mongodb/demo.js" in client.get("/demo").data
         for demo in ("register", "certificate", "capacity", "ineligible", "report"):
             expected = b"MySQL 1644" if demo in ("capacity", "ineligible") else b"executed the statement"
             assert expected in client.get(f"/demo?example={demo}").data, demo

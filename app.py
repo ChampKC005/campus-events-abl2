@@ -16,6 +16,15 @@ QUERIES = re.findall(
     r"^-- (\d+)\. ([^\n]+)\n(.*?;)(?=\s*(?:\n--|\Z))",
     (ROOT / "database/05_queries.sql").read_text(), re.M | re.S,
 )
+QUERY_EXAMPLES = {
+    key: (title, sql.strip())
+    for key, (title, sql) in zip(
+        ("simple", "nested", "correlated"),
+        re.findall(r"^-- ([^\n]+)\n([^;]+);",
+                   (ROOT / "database/07_query_examples.sql").read_text(), re.M),
+        strict=True,
+    )
+}
 TABLES = ("Department", "Student", "Student_Profile", "Venue", "Event", "Registration", "Certificate")
 PAGES = {
     "dashboard": "Dashboard", "students": "Students", "events": "Events",
@@ -245,8 +254,13 @@ def populate(name, ctx, partial):
         ctx["normalization"] = (ROOT / "docs/NORMALIZATION.md").read_text().split("\n\n")[1:]
     elif name == "demo":
         ctx["demos"] = DEMO
+        ctx["query_examples"] = QUERY_EXAMPLES
         demo = request.args.get("example")
-        if demo in DEMO:
+        if demo in QUERY_EXAMPLES:
+            ctx["selected"] = QUERY_EXAMPLES[demo]
+            ctx["data"] = execute(ctx["selected"][1])
+            ctx["result"] = "MySQL executed the query successfully."
+        elif demo in DEMO:
             ctx["selected"] = DEMO[demo]
             try:
                 if demo == "report":

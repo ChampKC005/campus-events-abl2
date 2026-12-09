@@ -1,0 +1,36 @@
+1. Store two event documents with embedded venue details
+{
+  acknowledged: true,
+  insertedCount: 0,
+  insertedIds: {},
+  matchedCount: 2,
+  modifiedCount: 0,
+  deletedCount: 0,
+  upsertedCount: 0,
+  upsertedIds: {}
+}
+2. Find the workshop by name and display its embedded venue
+{
+  _id: 'demo-bridge-workshop',
+  name: 'Bridge Model Workshop',
+  capacity: 21,
+  registered: 0,
+  venue: {
+    name: 'Robotics Lab'
+  }
+}
+3. Calculate remaining seats for each event
+[
+  {
+    name: 'Bridge Model Workshop',
+    capacity: 21,
+    registered: 0,
+    seatsLeft: 21
+  },
+  {
+    name: 'Hackathon',
+    capacity: 8,
+    registered: 8,
+    seatsLeft: 0
+  }
+]

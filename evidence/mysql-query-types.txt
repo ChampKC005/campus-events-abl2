@@ -1,0 +1,22 @@
++-----------------------+------------------+
+| event_name            | max_participants |
++-----------------------+------------------+
+| Bridge Model Workshop |               21 |
+| Design Challenge      |               20 |
++-----------------------+------------------+
++-----------------------+------------------+
+| event_name            | max_participants |
++-----------------------+------------------+
+| Bridge Model Workshop |               21 |
+| Design Challenge      |               20 |
+| Project Exhibition    |               19 |
+| Cultural Fest         |               18 |
+| Paper Presentation    |               17 |
++-----------------------+------------------+
++-----------+--------------+
+| usn       | student_name |
++-----------+--------------+
+| DEMO26022 | Vinay Shetty |
+| DEMO26023 | Swati Rao    |
+| DEMO26024 | Manoj Kumar  |
++-----------+--------------+

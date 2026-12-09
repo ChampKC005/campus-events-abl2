@@ -1,5 +1,7 @@
 # Campus Events demonstration
 
+For the updated six-topic format and the four-person speaking order, use the [revised DBMS demo guide](REVISED_DEMO_TOPICS.md).
+
 Allow approximately nine minutes. The four presenters can divide the demo into the four sections below. Use the provided sample data because the demonstration SQL refers to specific seed IDs.
 
 ## 1. Design and environment (2 minutes)
