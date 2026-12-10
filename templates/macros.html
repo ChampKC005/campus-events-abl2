@@ -14,16 +14,22 @@
 {% macro table(dataset, actions='', row_key='') %}
 {% set columns, rows = dataset %}
 <div class="table-wrap">
-<table>
+<table data-sortable>
   <thead><tr>
-    {% for col in columns %}<th scope="col">{{ col|replace('_', ' ')|capitalize }}</th>{% endfor %}
+    {% for col in columns %}
+      <th scope="col">
+        <button type="button" class="sort-header" data-sort-column="{{ loop.index0 }}" aria-label="Sort by {{ col|replace('_', ' ') }}">
+          {{ col|replace('_', ' ')|capitalize }}<span class="sort-indicator" aria-hidden="true"></span>
+        </button>
+      </th>
+    {% endfor %}
     {% if actions %}<th scope="col">Actions</th>{% endif %}
   </tr></thead>
   <tbody>
     {% for row in rows %}
     <tr>
       {% for col in columns %}
-        <td>{% if col == 'attendance_status' %}<span class="status {{ row[col]|lower }}">{{ row[col] }}</span>{% else %}{{ row[col] if row[col] is not none else '—' }}{% endif %}</td>
+        <td{% if row[col] is none %} data-sort-empty{% endif %}>{% if col == 'attendance_status' %}<span class="status {{ row[col]|lower }}">{{ row[col] }}</span>{% else %}{{ row[col] if row[col] is not none else '—' }}{% endif %}</td>
       {% endfor %}
       {% if actions in ('students', 'events') %}
         <td class="actions">

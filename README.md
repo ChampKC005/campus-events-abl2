@@ -63,4 +63,4 @@ Run `tests/verify.py` with your virtual environment's Python while the database 
 - [Faculty rubric checklist](docs/RUBRIC.md) and [captured test results](evidence/tests.txt)
 - [Editable diagram generator](diagrams/draw.py), SVGs and high-resolution PNGs in `diagrams/`
 
-The capacity and certificate triggers run on inserts. When editing events, the website checks venue limits and existing registrations. It also preserves attendance after certificate issuance. Terminal edits should follow those rules. The live tables poll every five seconds. Refresh reloads the table and form choices.
+The capacity and certificate triggers run on inserts. When editing events, the website checks venue limits and existing registrations. It also preserves attendance after certificate issuance. Terminal edits should follow those rules. Click a data column header to sort ascending. Click it again to sort descending. Tables keep this order through automatic five-second polling. Refresh reloads the page and its form choices.
